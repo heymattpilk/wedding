@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  MATTHEW & EYLÜL — WEDDING WEBSITE
+  ==========================================================================
+  HOW TO EDIT THIS FILE
+  1. Everything in [SQUARE BRACKETS] is a placeholder. Search for "[" to find
+     them all and replace each one, including the brackets.
+     Tip: open the site with "?check" at the end of the address
+     (for example index.html?check) to highlight any placeholders you've missed.
+  2. Section start and end points are marked with large comment banners
+     like this one, so you can find each part of the page quickly.
+  3. Photos live in the "images" folder. Keep the same file names, or update
+     the matching src="..." and alt="..." text below.
+  4. The RSVP form needs your own Formspree form ID — search for
+     "YOUR_FORM_ID". The README explains every step.
+
+  Never put guest names, addresses, phone numbers or RSVP answers in this
+  file: everything in this repository is public.
+  ==========================================================================
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Page title and description (shown in browser tabs and link previews) -->
+  <title>Matthew &amp; Eylül’s Wedding · [WEDDING DATE]</title>
+  <meta name="description" content="Join Matthew &amp; Eylül for their wedding on [WEDDING DATE] at [VENUE NAME], [VENUE TOWN]. Find the schedule, travel, places to stay, FAQs and RSVP.">
+
+  <!--
+    PRIVACY DEFAULT: asks search engines not to list this site in search results,
+    so only people with the link will find it. Delete this line if you'd like
+    the site to appear in Google, Bing and other search engines.
+  -->
+  <meta name="robots" content="noindex">
+
+  <meta name="theme-color" content="#FBF8F2">
+  <meta name="color-scheme" content="light">
+
+  <!--
+    Open Graph and social sharing previews (WhatsApp, Facebook, iMessage, LinkedIn).
+    Most apps need a FULL web address for the image. After you publish the site,
+    change "images/og-image-placeholder.jpg" below to something like
+    https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/images/og-image-placeholder.jpg
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Matthew &amp; Eylül">
+  <meta property="og:title" content="Matthew &amp; Eylül’s Wedding">
+  <meta property="og:description" content="We’re getting married on [WEDDING DATE] at [VENUE NAME], [VENUE TOWN]. Find all the details and RSVP here.">
+  <meta property="og:image" content="images/og-image-placeholder.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Matthew and Eylül smiling together by the sea">
+  <meta property="og:locale" content="en_GB">
+  <!-- Optional: add your live address once you know it -->
+  <!-- <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/"> -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicons (placeholder monogram — swap for your own if you like) -->
+  <link rel="icon" href="images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!--
+    Fonts: Cormorant Garamond (headings) and Jost (body text) from Google Fonts.
+    If they can't load, styles.css falls back to similar fonts already on the device.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap">
+
+  <!-- Site styles and behaviour (relative paths work on GitHub Pages project sites) -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Tells the stylesheet that JavaScript is available, so menus can start closed -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Keyboard users can jump straight past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!--
+    ICON LIBRARY: small line icons drawn for this site, reused below with
+    <svg class="icon"><use href="#icon-name"></use></svg>. No external icon files needed.
+  -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-sprig" viewBox="0 0 120 24">
+      <path d="M0 12h40M80 12h40"/>
+      <path d="M56 12c-3-3.5-7-4.5-12 0 5 4.5 9 3.5 12 0z"/>
+      <path d="M64 12c3-3.5 7-4.5 12 0-5 4.5-9 3.5-12 0z"/>
+      <path d="M60 8.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-rings" viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5.5"/><circle cx="15" cy="14.5" r="5.5"/><path d="M9 3.5l1.8 2.3L9 8.1 7.2 5.8z"/></symbol>
+    <symbol id="icon-glasses" viewBox="0 0 24 24"><g transform="rotate(8 7.5 20)"><path d="M5.1 3h4.8l-.5 6a1.9 1.9 0 0 1-3.8 0zM7.5 10.9V20M5.3 20h4.4"/></g><g transform="rotate(-8 16.5 20)"><path d="M14.1 3h4.8l-.5 6a1.9 1.9 0 0 1-3.8 0zM16.5 10.9V20M14.3 20h4.4"/></g></symbol>
+    <symbol id="icon-dining" viewBox="0 0 24 24"><path d="M6.5 3v5.5a2.5 2.5 0 0 0 5 0V3M9 3v5M9 11v10M17 21V3c-1.7 1.5-2.5 4-2.5 7.5H17"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2.2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/><path d="M17.5 3.5v3M16 5h3"/></symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24"><path d="M5.5 16.5h-2v-3.8l2.1-4.9a2 2 0 0 1 1.8-1.3h9.2a2 2 0 0 1 1.8 1.3l2.1 4.9v3.8h-2M9.5 16.5h5M3.5 12.7h17"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></symbol>
+    <symbol id="icon-parking" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></symbol>
+    <symbol id="icon-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 9.5h12M9 16l-2.5 5M15 16l2.5 5M7.5 19h9"/><circle cx="9" cy="12.75" r=".75"/><circle cx="15" cy="12.75" r=".75"/></symbol>
+    <symbol id="icon-taxi" viewBox="0 0 24 24"><path d="M5.5 16.5h-2v-3.8l2.1-4.9a2 2 0 0 1 1.8-1.3h9.2a2 2 0 0 1 1.8 1.3l2.1 4.9v3.8h-2M9.5 16.5h5M3.5 12.7h17M10 6.5V4.5h4v2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></symbol>
+    <symbol id="icon-bus" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="15" rx="2.5"/><path d="M4.5 11h15M12 3v8M7.5 18v2.5M16.5 18v2.5"/><circle cx="8" cy="14.5" r=".9"/><circle cx="16" cy="14.5" r=".9"/></symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1-2.6-2.6-4.2-4.3-4.2a1.9 1.9 0 0 0 0 3.8c1.5.4 3 .4 4.3.4zM12 8.5c1-2.6 2.6-4.2 4.3-4.2a1.9 1.9 0 0 1 0 3.8c-1.5.4-3 .4-4.3.4z"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.01"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  </svg>
+
+  <!-- ======================================================================
+       HEADER AND NAVIGATION
+       On phones and tablets the links fold into a "Menu" button (see script.js).
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#home">M<span class="brand__amp">&amp;</span>E<span class="visually-hidden">: Matthew and Eylül, back to the top</span></a>
+
+      <nav class="site-nav" aria-label="Main">
+        <!-- Compact RSVP button for small screens -->
+        <a class="btn btn--primary btn--sm site-nav__rsvp-mobile" href="#rsvp">RSVP</a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <svg class="icon nav-toggle__open" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+          <svg class="icon nav-toggle__close" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+          <span class="nav-toggle__label">Menu</span>
+        </button>
+
+        <div class="site-nav__menu" id="site-menu">
+          <ul class="site-nav__list">
+            <li><a href="#welcome">Welcome</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#venue">Venue</a></li>
+            <li><a href="#travel">Travel</a></li>
+            <li><a href="#accommodation">Stay</a></li>
+            <li><a href="#dress-code">Dress Code</a></li>
+            <li><a href="#gifts">Gifts</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li class="site-nav__item--mobile-only"><a href="#contact">Contact</a></li>
+            <li class="site-nav__item--rsvp"><a class="btn btn--primary btn--sm" href="#rsvp">RSVP</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ====================================================================
+         1. HERO
+         ==================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">We’re getting married</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line">Matthew</span>
+            <span class="hero__line"><span class="hero__amp">&amp;</span> Eylül</span>
+          </h1>
+
+          <ul class="hero__meta">
+            <li class="hero__date">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>
+              <span>[WEDDING DATE]</span>
+            </li>
+            <li class="hero__place">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+              <span>[VENUE NAME], [VENUE TOWN]</span>
+            </li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#rsvp">RSVP now</a>
+            <a class="btn btn--secondary btn--lg" href="#schedule">See the day’s plan</a>
+          </div>
+          <p class="hero__note">Kindly reply by [RSVP DEADLINE]</p>
+        </div>
+
+        <div class="hero__media">
+          <!-- HERO PHOTO: replace images/hero-placeholder.jpg (landscape, about 1600 × 1200 px) -->
+          <div class="frame frame--hero">
+            <img src="images/hero-placeholder.jpg" width="1600" height="1200"
+                 alt="Matthew and Eylül smiling together on a grassy headland by the sea"
+                 fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. WELCOME
+         ==================================================================== -->
+    <section class="section section--linen" id="welcome" aria-labelledby="welcome-title">
+      <div class="container welcome">
+        <div class="welcome__text reveal">
+          <header class="section-header section-header--start">
+            <p class="eyebrow">Dear family &amp; friends</p>
+            <h2 id="welcome-title">Welcome</h2>
+            <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          </header>
+
+          <p class="lead">We’re so happy you’re here. We can’t wait to celebrate our wedding with the people who mean the most to us — and that means you.</p>
+          <p>This website has everything you need for the day: the schedule, how to get there, places to stay and answers to a few questions you might have. Please RSVP by <strong>[RSVP DEADLINE]</strong> so we can plan the perfect celebration.</p>
+          <p>A little about us: we met in [YEAR WE MET] and have shared countless adventures since — from coastal walks and mountain trails to long, sunny afternoons in our favourite beer gardens. Now we’re ready for our biggest adventure yet, and we’d love you to be part of it.</p>
+          <p class="signature">With love,<span>Matthew &amp; Eylül</span></p>
+        </div>
+
+        <div class="welcome__photos reveal">
+          <figure class="photo">
+            <div class="frame frame--arch">
+              <img src="images/welcome-matthew-placeholder.jpg" width="720" height="960" loading="lazy" decoding="async"
+                   alt="Matthew laughing and waving, holding a cocktail glass">
+            </div>
+            <figcaption>Matthew</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="frame frame--arch">
+              <img src="images/welcome-eylul-placeholder.jpg" width="720" height="960" loading="lazy" decoding="async"
+                   alt="Eylül laughing at a sunny outdoor table with a glass of beer">
+            </div>
+            <figcaption>Eylül</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. OUR STORY
+         ==================================================================== -->
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">How it all began</p>
+          <h2 id="story-title">Our Story</h2>
+          <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          <p class="section-intro">From our first hello to our wedding day — here’s how we got here.</p>
+        </header>
+
+        <ol class="story-grid">
+          <li class="story-card reveal">
+            <div class="frame frame--arch">
+              <img src="images/couple-placeholder-1.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="Matthew and Eylül smiling with drinks in a sunny beer garden strung with bunting">
+            </div>
+            <div class="story-card__body">
+              <p class="story-card__step">Chapter one · [YEAR WE MET]</p>
+              <h3>How we met</h3>
+              <p>We first met at [WHERE YOU MET] in [YEAR WE MET]. [ADD A LINE OR TWO ABOUT HOW YOU MET — who spoke first, what you talked about, or the moment you both knew.]</p>
+            </div>
+          </li>
+          <li class="story-card reveal">
+            <div class="frame frame--arch">
+              <img src="images/couple-placeholder-2.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="Matthew and Eylül at a viewpoint above a waterfall, with granite cliffs and forest behind them">
+            </div>
+            <div class="story-card__body">
+              <p class="story-card__step">Chapter two · [PROPOSAL DATE]</p>
+              <h3>The proposal</h3>
+              <p>On [PROPOSAL DATE] at [PROPOSAL LOCATION], one of us finally popped the question. [ADD THE STORY OF THE PROPOSAL — where it happened, how it went and who cried first.]</p>
+            </div>
+          </li>
+          <li class="story-card reveal">
+            <div class="frame frame--arch">
+              <img src="images/couple-placeholder-3.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="Matthew and Eylül in sunglasses, laughing among tropical plants in a glasshouse">
+            </div>
+            <div class="story-card__body">
+              <p class="story-card__step">Chapter three · [WEDDING DATE]</p>
+              <h3>Planning our day</h3>
+              <p>We chose [VENUE NAME] because [WHY YOU CHOSE THE VENUE]. We’re planning a relaxed, joyful day filled with good food, great music and the people we love most. [ADD ANY OTHER DETAILS YOU’D LIKE TO SHARE.]</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. WEDDING SCHEDULE
+         All times are placeholders in [brackets] — replace them with your
+         confirmed timings.
+         ==================================================================== -->
+    <section class="section section--dark" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">[WEDDING DATE]</p>
+          <h2 id="schedule-title">Wedding Schedule</h2>
+          <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          <p class="section-intro">Here’s how the day will unfold. Times are a guide and will be confirmed closer to the date.</p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[1:30 pm]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Guest arrival</h3>
+              <p>Please arrive in good time to find your seat. Our ushers will be on hand to welcome you.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[2:00 pm]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-rings"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Ceremony</h3>
+              <p>We say “I do” in [CEREMONY LOCATION, e.g. the Garden Room].</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[2:45 pm]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-glasses"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Drinks reception</h3>
+              <p>Drinks and canapés on [DRINKS RECEPTION LOCATION, e.g. the terrace] while we have our photos taken.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[5:00 pm]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-dining"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Wedding breakfast</h3>
+              <p>A seated meal in [DINING ROOM NAME]. You’ll find your table on the seating plan.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[7:00 pm]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mic"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Speeches</h3>
+              <p>Raise a glass for the speeches and toasts.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[8:00 pm]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-music"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Evening celebration</h3>
+              <p>Our first dance, then the dance floor is open. Evening guests join us from [7:30 pm] and evening food is served at [9:30 pm].</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <p class="timeline__time">[12:00 am]</p>
+            <div class="timeline__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-moon"></use></svg></div>
+            <div class="timeline__body">
+              <h3>Carriages</h3>
+              <p>Time to head home. Please book your taxi in advance — see <a href="#travel">Travel and Transport</a>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. VENUE
+         ==================================================================== -->
+    <section class="section" id="venue" aria-labelledby="venue-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Where we’ll celebrate</p>
+          <h2 id="venue-title">The Venue</h2>
+          <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+        </header>
+
+        <div class="venue">
+          <!-- VENUE PHOTO: replace images/venue-placeholder.jpg and update the alt text -->
+          <div class="frame frame--landscape venue__photo reveal">
+            <img src="images/venue-placeholder.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Placeholder illustration of a country house, to be replaced with a photograph of the venue">
+          </div>
+
+          <div class="card venue__details reveal">
+            <h3 class="venue__name">[VENUE NAME]</h3>
+            <p class="venue__address">
+              [VENUE ADDRESS LINE 1]<br>
+              [VENUE ADDRESS LINE 2]<br>
+              [VENUE TOWN]<br>
+              [VENUE COUNTY]<br>
+              [VENUE POSTCODE]
+            </p>
+            <p>[ADD A SHORT DESCRIPTION OF THE VENUE — e.g. a 17th-century country house set in landscaped gardens.] [SAY WHETHER THE CEREMONY AND RECEPTION ARE BOTH HELD HERE.]</p>
+            <div class="btn-group">
+              <!-- Replace with your venue's Google Maps share link (Google Maps → Share → Copy link) -->
+              <a class="btn btn--primary" href="[VENUE GOOGLE MAPS LINK]" target="_blank" rel="noopener noreferrer">
+                Get directions<span class="visually-hidden"> to the venue (opens in a new tab)</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+              </a>
+              <a class="btn btn--secondary" href="[VENUE WEBSITE LINK]" target="_blank" rel="noopener noreferrer">
+                Visit the venue website<span class="visually-hidden"> (opens in a new tab)</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          MAP PLACEHOLDER — no Google Maps API key is needed for either option below.
+          Replace this whole <div class="map-placeholder"> ... </div> block with ONE of:
+
+          A) Google Maps: open Google Maps, search for your venue, choose Share →
+             "Embed a map" → Copy HTML, then paste it inside:
+             <div class="map-embed">
+               PASTE THE <iframe> HERE, then add: title="Map showing [VENUE NAME]" loading="lazy"
+             </div>
+
+          B) OpenStreetMap: open openstreetmap.org, find the venue, choose Share →
+             HTML, copy the code, and paste it inside <div class="map-embed"> ... </div>
+             in the same way (remember the title="..." attribute for screen readers).
+        -->
+        <div class="map-placeholder reveal" id="venue-map">
+          <svg class="icon map-placeholder__icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+          <p class="map-placeholder__label">Map placeholder</p>
+          <p class="map-placeholder__text">A map of [VENUE NAME] will appear here. In the meantime, use the “Get directions” button above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. TRAVEL AND TRANSPORT
+         ==================================================================== -->
+    <section class="section section--linen" id="travel" aria-labelledby="travel-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Getting there and back</p>
+          <h2 id="travel-title">Travel and Transport</h2>
+          <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          <p class="section-intro">[VENUE NAME] is in [VENUE TOWN], about [JOURNEY TIME] from [NEAREST CITY]. Here’s everything you need to plan your journey.</p>
+        </header>
+
+        <ul class="card-grid">
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-car"></use></svg></span>
+            <h3>By car</h3>
+            <p>The venue is around [DRIVE TIME] from [NEAREST MOTORWAY OR MAIN ROAD]. For sat nav, use <strong>[VENUE POSTCODE]</strong>. [ADD ANY ROUTE TIPS — e.g. follow the signs for the main house.]</p>
+          </li>
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-parking"></use></svg></span>
+            <h3>Parking</h3>
+            <p>[PARKING DETAILS — e.g. Free parking is available on site.] [OVERNIGHT PARKING — e.g. Cars may be left overnight and collected by 11:00 am the next day.]</p>
+          </li>
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-train"></use></svg></span>
+            <h3>By train</h3>
+            <p>The nearest station is [NEAREST STATION], about [DISTANCE FROM STATION] from the venue.</p>
+            <a class="text-link" href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener noreferrer">
+              Plan your journey with National Rail<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-taxi"></use></svg></span>
+            <h3>Taxis</h3>
+            <p>Local firms include [TAXI COMPANY 1] (<a href="tel:[TAXI PHONE NUMBER 1]">[TAXI PHONE NUMBER 1]</a>) and [TAXI COMPANY 2] (<a href="tel:[TAXI PHONE NUMBER 2]">[TAXI PHONE NUMBER 2]</a>). Taxis are limited locally, so please book ahead.</p>
+          </li>
+          <li class="card reveal">
+            <!-- Delete this card if you are not arranging transport -->
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bus"></use></svg></span>
+            <h3>Arranged transport</h3>
+            <p>[ARRANGED TRANSPORT DETAILS — e.g. A coach will leave the station at 1:00 pm and return at midnight.] If you’d like a seat, please tell us in the message box on your RSVP.</p>
+          </li>
+          <li class="card card--highlight reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-moon"></use></svg></span>
+            <h3>Plan your journey home</h3>
+            <p>Carriages are at <strong>[12:00 am]</strong>. Please arrange your journey home before the day — taxis book up quickly — and never drink and drive.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. ACCOMMODATION
+         ==================================================================== -->
+    <section class="section" id="accommodation" aria-labelledby="accommodation-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Make a weekend of it</p>
+          <h2 id="accommodation-title">Where to Stay</h2>
+          <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          <p class="section-intro">There are some lovely places to stay nearby. Here are a few we recommend.</p>
+        </header>
+
+        <ul class="card-grid card-grid--three">
+          <li class="card stay-card reveal">
+            <p class="tag">[ACCOMMODATION 1 TYPE — e.g. Hotel]</p>
+            <h3>[ACCOMMODATION 1 NAME]</h3>
+            <p>[A SHORT DESCRIPTION — e.g. A charming hotel with a restaurant and a pool.]</p>
+            <dl class="details-list">
+              <div><dt>Distance from venue</dt><dd>[X MILES / X MINUTES BY CAR]</dd></div>
+              <div><dt>Indicative price</dt><dd>[£XXX PER NIGHT]</dd></div>
+              <div><dt>Discount code</dt><dd>[DISCOUNT CODE, OR “NONE”]</dd></div>
+            </dl>
+            <a class="btn btn--secondary" href="[ACCOMMODATION 1 BOOKING LINK]" target="_blank" rel="noopener noreferrer">
+              Book [ACCOMMODATION 1 NAME]<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+          <li class="card stay-card reveal">
+            <p class="tag">[ACCOMMODATION 2 TYPE — e.g. Boutique B&amp;B]</p>
+            <h3>[ACCOMMODATION 2 NAME]</h3>
+            <p>[A SHORT DESCRIPTION — e.g. A cosy B&amp;B with a famous breakfast.]</p>
+            <dl class="details-list">
+              <div><dt>Distance from venue</dt><dd>[X MILES / X MINUTES BY CAR]</dd></div>
+              <div><dt>Indicative price</dt><dd>[£XXX PER NIGHT]</dd></div>
+              <div><dt>Discount code</dt><dd>[DISCOUNT CODE, OR “NONE”]</dd></div>
+            </dl>
+            <a class="btn btn--secondary" href="[ACCOMMODATION 2 BOOKING LINK]" target="_blank" rel="noopener noreferrer">
+              Book [ACCOMMODATION 2 NAME]<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+          <li class="card stay-card reveal">
+            <p class="tag">[ACCOMMODATION 3 TYPE — e.g. Budget-friendly]</p>
+            <h3>[ACCOMMODATION 3 NAME]</h3>
+            <p>[A SHORT DESCRIPTION — e.g. Simple, comfortable rooms close to the station.]</p>
+            <dl class="details-list">
+              <div><dt>Distance from venue</dt><dd>[X MILES / X MINUTES BY CAR]</dd></div>
+              <div><dt>Indicative price</dt><dd>[£XX PER NIGHT]</dd></div>
+              <div><dt>Discount code</dt><dd>[DISCOUNT CODE, OR “NONE”]</dd></div>
+            </dl>
+            <a class="btn btn--secondary" href="[ACCOMMODATION 3 BOOKING LINK]" target="_blank" rel="noopener noreferrer">
+              Book [ACCOMMODATION 3 NAME]<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+        </ul>
+
+        <p class="notice reveal">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-alert"></use></svg>
+          <span><strong>Please note:</strong> prices are a guide only and availability changes quickly. Please check prices, availability and cancellation terms directly with each provider before you book. We aren’t able to make bookings on your behalf.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. DRESS CODE
+         ==================================================================== -->
+    <section class="section section--linen" id="dress-code" aria-labelledby="dress-code-title">
+      <div class="container split">
+        <div class="split__text reveal">
+          <header class="section-header section-header--start">
+            <p class="eyebrow">What to wear</p>
+            <h2 id="dress-code-title">Dress Code</h2>
+            <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          </header>
+          <p class="dress-code__label">Our dress code is</p>
+          <p class="dress-code__value">[DRESS CODE — e.g. Formal / Garden-party chic]</p>
+          <p>We’d love you to dress up and feel fabulous — but above all, be comfortable enough to celebrate all day and dance all night.</p>
+          <ul class="diamond-list">
+            <li>[WHAT TO WEAR — e.g. Suits, dresses and jumpsuits are all perfect.]</li>
+            <li>Part of the day is outdoors on [GRASS / GRAVEL], so block heels or flats are a good idea.</li>
+            <li>Bring a layer for the evening — it can get chilly after sunset.</li>
+            <li>[OPTIONAL REQUEST — e.g. We kindly ask that you avoid wearing white or ivory.]</li>
+          </ul>
+        </div>
+
+        <figure class="photo split__media reveal">
+          <div class="frame frame--arch">
+            <img src="images/dress-code-placeholder.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="Eylül in yellow sunglasses and a smart outfit holding an espresso martini at a wedding reception, with Matthew in a suit beside her">
+          </div>
+          <figcaption>Dressed up and ready to dance</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. GIFTS
+         Keep the options that apply to you and delete the others.
+         ==================================================================== -->
+    <section class="section" id="gifts" aria-labelledby="gifts-title">
+      <div class="container">
+        <div class="split split--media-first">
+          <figure class="photo split__media reveal">
+            <div class="frame frame--arch">
+              <img src="images/gifts-placeholder.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="Eylül taking a smiling selfie in a forested valley while Matthew points up at a towering granite cliff behind them">
+            </div>
+            <figcaption>Here’s to many more adventures</figcaption>
+          </figure>
+
+          <div class="split__text reveal">
+            <header class="section-header section-header--start">
+              <p class="eyebrow">With gratitude</p>
+              <h2 id="gifts-title">Gifts</h2>
+              <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+            </header>
+            <p class="lead">Having you with us on our wedding day is truly the greatest gift — there’s no need to bring anything.</p>
+            <p>If you would like to mark the occasion, we’ve shared a few ideas below. [CHOOSE THE OPTIONS THAT SUIT YOU AND DELETE THE REST.] Whatever you decide, thank you — your love and support mean the world to us.</p>
+          </div>
+        </div>
+
+        <ul class="card-grid card-grid--three gift-options">
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-gift"></use></svg></span>
+            <h3>Gift list</h3>
+            <p>We have a small gift list with [GIFT LIST PROVIDER]. Our list reference is [GIFT LIST REFERENCE].</p>
+            <a class="text-link" href="[GIFT LIST LINK]" target="_blank" rel="noopener noreferrer">
+              View our gift list<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-globe"></use></svg></span>
+            <h3>Honeymoon fund</h3>
+            <p>We’re saving for a honeymoon in [HONEYMOON DESTINATION]. If you’d like to treat us to an experience along the way, you can contribute through [HONEYMOON FUND PROVIDER].</p>
+            <a class="text-link" href="[HONEYMOON FUND LINK]" target="_blank" rel="noopener noreferrer">
+              Contribute to our honeymoon fund<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+          <li class="card reveal">
+            <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg></span>
+            <h3>Charitable donation</h3>
+            <p>If you’d prefer, a donation to [CHARITY NAME] (registered charity number [CHARITY NUMBER]), a cause close to our hearts, would mean a great deal to us.</p>
+            <a class="text-link" href="[CHARITY DONATION LINK]" target="_blank" rel="noopener noreferrer">
+              Donate to [CHARITY NAME]<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. FREQUENTLY ASKED QUESTIONS
+         Each question is a <details> element: it opens and closes without
+         JavaScript and works with a keyboard and screen readers.
+         ==================================================================== -->
+    <section class="section section--linen" id="faqs" aria-labelledby="faqs-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Good to know</p>
+          <h2 id="faqs-title">Frequently Asked Questions</h2>
+          <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+        </header>
+
+        <div class="faq-list reveal">
+          <details class="faq">
+            <summary>When is the RSVP deadline?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>Please reply by <strong>[RSVP DEADLINE]</strong> using the <a href="#rsvp">RSVP form</a>. If you can’t use the form, email us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>.</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>Can I bring a plus-one?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>We’d love to celebrate with everyone, but our numbers are limited, so we can only welcome the guests named on your invitation. Thank you for understanding. [EDIT THIS ANSWER IF YOU ARE OFFERING PLUS-ONES.]</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>Are children welcome?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>[ADD YOUR POLICY ON CHILDREN — e.g. “We love your little ones, but our wedding is an adults-only celebration” or “Children named on your invitation are very welcome.”]</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>I have dietary or accessibility requirements. What should I do?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>Please tell us in the <a href="#rsvp">RSVP form</a> and we’ll share the details with [VENUE NAME] and our caterers so they can look after you. If you’d rather talk it through, email us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>.</p>
+              <p>[ADD ACCESSIBILITY INFORMATION — e.g. step-free access, accessible toilets and parking close to the entrance.]</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>Can I take photos and post them on social media?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>[CHOOSE YOUR POLICY — e.g. “We’re having an unplugged ceremony, so please keep phones and cameras away until we’ve said ‘I do’. After that, snap away!”]</p>
+              <p>Please ask before sharing photos of other guests — especially children — and feel free to use [WEDDING HASHTAG] when you post.</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>Is there parking at the venue?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>[PARKING DETAILS — e.g. Yes, there is free parking on site.] You’ll find more information under <a href="#travel">Travel and Transport</a>.</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>What if I need to change my RSVP?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>No problem — just email us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>, ideally before [RSVP DEADLINE]. You can also send the form again and mention in the message box that it’s an update; we’ll use your most recent reply.</p>
+            </div>
+          </details>
+          <details class="faq">
+            <summary>How can I contact you?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>Email us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a> and one of us will get back to you. On the day itself, please speak to [ON-THE-DAY CONTACT — e.g. our ushers or the venue coordinator].</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. RSVP
+         GitHub Pages only hosts files, so replies are sent to an external
+         form service (Formspree). Replace YOUR_FORM_ID in the form's action
+         with your own Formspree form ID — see README.md, "Configure Formspree".
+
+         ALTERNATIVES (see README.md): to use Microsoft Forms or Google Forms
+         instead, replace everything between "RSVP FORM BLOCK START" and
+         "RSVP FORM BLOCK END" below with:
+
+           <div class="form-embed">
+             <iframe src="PASTE-YOUR-FORM-EMBED-ADDRESS-HERE"
+                     title="RSVP form for Matthew and Eylül's wedding"
+                     loading="lazy"></iframe>
+           </div>
+           <p><a class="text-link" href="PASTE-YOUR-FORM-LINK-HERE" target="_blank"
+                 rel="noopener noreferrer">Open the RSVP form in a new tab</a></p>
+
+         ...and update "Where it goes" in the privacy notice.
+         ==================================================================== -->
+    <section class="section section--tint" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="container rsvp">
+        <div class="rsvp__intro reveal">
+          <header class="section-header section-header--start">
+            <p class="eyebrow">Kindly reply by [RSVP DEADLINE]</p>
+            <h2 id="rsvp-title">RSVP</h2>
+            <svg class="divider" aria-hidden="true" focusable="false"><use href="#icon-sprig"></use></svg>
+          </header>
+          <p class="lead">We’d love to know if you can join us. Please send one reply for everyone named on your invitation.</p>
+          <p>Prefer email? Write to us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>.</p>
+
+          <!-- PRIVACY NOTICE: keep this up to date if anything changes -->
+          <div class="privacy-notice" id="privacy-notice" tabindex="-1">
+            <h3 class="privacy-notice__title">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"></use></svg>
+              How we’ll use your information
+            </h3>
+            <dl class="privacy-notice__list">
+              <div>
+                <dt>What we collect</dt>
+                <dd>Only what you enter in this form: your name and email address, whether you can come, the names of guests on your invitation, any dietary or accessibility needs, a song request and your message.</dd>
+              </div>
+              <div>
+                <dt>Why</dt>
+                <dd>Only to organise our wedding — guest numbers, catering, seating, accessibility and contacting you about the day. Nothing else.</dd>
+              </div>
+              <div>
+                <dt>Who can see it</dt>
+                <dd>Just the two of us [AND ANYONE ELSE — e.g. our wedding planner]. We’ll share dietary and accessibility details with [VENUE NAME] and our caterers only where they need them to look after you.</dd>
+              </div>
+              <div>
+                <dt>Where it goes</dt>
+                <dd>Your reply is sent securely to Formspree, an external form service that stores it on our behalf and emails it to us. It is not stored on this website or in your browser. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Read Formspree’s privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</dd>
+              </div>
+              <div>
+                <dt>When we’ll delete it</dt>
+                <dd>We’ll delete your reply from Formspree and our inboxes by [DATA DELETION DATE — e.g. three months after the wedding].</dd>
+              </div>
+              <div>
+                <dt>Your choices</dt>
+                <dd>Email <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a> at any time to see, correct or delete your details. Dietary and accessibility details can include health information, so please share only what we need to look after you.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <!-- ===== RSVP FORM BLOCK START (replace from here to "RSVP FORM BLOCK END" to use Microsoft or Google Forms) ===== -->
+          <!--
+            RSVP FORM
+            - action: replace YOUR_FORM_ID with your Formspree form ID.
+            - Field "name" attributes become the labels you see in Formspree emails.
+            - Error messages live in the data-error-... attributes, so you can reword them here.
+          -->
+          <form class="rsvp-form" id="rsvp-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" accept-charset="UTF-8">
+
+            <!-- Error summary: filled in by script.js when something needs fixing -->
+            <div class="error-summary" id="rsvp-error-summary" tabindex="-1" hidden>
+              <h3 class="error-summary__title">Please check the following:</h3>
+              <ul class="error-summary__list" id="rsvp-error-list"></ul>
+            </div>
+
+            <p class="form-intro">All fields are required unless they’re marked “optional”.</p>
+
+            <!-- Hidden settings for Formspree: email subject line and a spam trap -->
+            <input type="hidden" name="_subject" value="Wedding RSVP — Matthew &amp; Eylül">
+            <div class="form-honeypot">
+              <label for="rsvp-website">Leave this field empty</label>
+              <input type="text" id="rsvp-website" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="invite-code">Invitation code <span class="field__optional">(optional)</span></label>
+              <p class="field__hint" id="invite-code-hint">If there’s a code on your invitation, pop it in here so we can match your reply.</p>
+              <input class="input" type="text" id="invite-code" name="invitation_code" maxlength="30"
+                     autocomplete="off" autocapitalize="characters" spellcheck="false"
+                     aria-describedby="invite-code-hint">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="full-name">Full name</label>
+              <p class="field-error" id="full-name-error" hidden></p>
+              <input class="input" type="text" id="full-name" name="name" maxlength="100"
+                     autocomplete="name" required
+                     aria-describedby="full-name-error"
+                     data-error-required="Enter your full name">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="email">Email address</label>
+              <p class="field__hint" id="email-hint">We’ll only use this to contact you about the wedding.</p>
+              <p class="field-error" id="email-error" hidden></p>
+              <input class="input" type="email" id="email" name="email" maxlength="254"
+                     autocomplete="email" spellcheck="false" required
+                     aria-describedby="email-hint email-error"
+                     data-error-required="Enter your email address"
+                     data-error-format="Enter an email address in the correct format, like name@example.com">
+            </div>
+
+            <fieldset class="field fieldset" id="attendance-group" aria-describedby="attendance-error">
+              <legend class="field__label">Will you be joining us?</legend>
+              <p class="field-error" id="attendance-error" hidden></p>
+              <div class="choices choices--inline">
+                <div class="choice">
+                  <input type="radio" id="attending-yes" name="attendance" value="Joyfully accepts" required
+                         data-error-required="Select whether you can join us">
+                  <label for="attending-yes">Joyfully accept</label>
+                </div>
+                <div class="choice">
+                  <input type="radio" id="attending-no" name="attendance" value="Regretfully declines">
+                  <label for="attending-no">Regretfully decline</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="field__label" for="guest-count">Number of invited guests you’re replying for</label>
+              <p class="field__hint" id="guest-count-hint">Include yourself. Please only count guests named on your invitation.</p>
+              <p class="field-error" id="guest-count-error" hidden></p>
+              <!-- Add or remove <option> lines to change the maximum -->
+              <div class="select-wrap">
+                <select class="input select" id="guest-count" name="guest_count" required
+                        aria-describedby="guest-count-hint guest-count-error"
+                        data-error-required="Select how many invited guests you’re replying for">
+                  <option value="">Please choose</option>
+                  <option value="1">1 (just me)</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="guest-names-field">
+              <label class="field__label" for="guest-names">Names of the other invited guests</label>
+              <p class="field__hint" id="guest-names-hint">Only needed if you’re replying for more than one person. For example: Alex Smith, Sam Smith.</p>
+              <p class="field-error" id="guest-names-error" hidden></p>
+              <textarea class="input textarea" id="guest-names" name="additional_guests" rows="3" maxlength="500"
+                        aria-describedby="guest-names-hint guest-names-error"
+                        data-error-required="Enter the names of the other invited guests you’re replying for"></textarea>
+            </div>
+
+            <!-- These questions only appear if the guest is coming -->
+            <div class="attending-only" id="attending-details">
+              <div class="field">
+                <label class="field__label" for="dietary">Dietary requirements and allergies <span class="field__optional">(optional)</span></label>
+                <p class="field__hint" id="dietary-hint">For anyone in your party — e.g. vegetarian, vegan, coeliac or a nut allergy, including how severe any allergy is.</p>
+                <textarea class="input textarea" id="dietary" name="dietary_requirements" rows="3" maxlength="500"
+                          aria-describedby="dietary-hint"></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="accessibility">Accessibility requirements <span class="field__optional">(optional)</span></label>
+                <p class="field__hint" id="accessibility-hint">For example step-free access, seating near an exit or a quiet space.</p>
+                <textarea class="input textarea" id="accessibility" name="accessibility_requirements" rows="3" maxlength="500"
+                          aria-describedby="accessibility-hint"></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="song">Song request <span class="field__optional">(optional)</span></label>
+                <p class="field__hint" id="song-hint">Which song is guaranteed to get you on the dance floor?</p>
+                <input class="input" type="text" id="song" name="song_request" maxlength="150"
+                       autocomplete="off" aria-describedby="song-hint">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="message">Message for the couple <span class="field__optional">(optional)</span></label>
+              <textarea class="input textarea" id="message" name="message" rows="4" maxlength="1000"></textarea>
+            </div>
+
+            <div class="field field--checkbox" id="privacy-field">
+              <p class="field-error" id="privacy-error" hidden></p>
+              <div class="choice choice--checkbox">
+                <input type="checkbox" id="privacy" name="privacy_acknowledged" value="Yes" required
+                       aria-describedby="privacy-error"
+                       data-error-required="Confirm that you’ve read how your information will be used">
+                <label for="privacy">I’ve read <a href="#privacy-notice">how my information will be used</a> and I’m happy for it to be used to plan the wedding.</label>
+              </div>
+            </div>
+
+            <!-- Submission messages appear here (announced by screen readers) -->
+            <div class="form-status" id="rsvp-status" role="alert"></div>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit" id="rsvp-submit">
+              <span class="btn__label">Send RSVP</span>
+            </button>
+
+            <noscript>
+              <p class="form-note">JavaScript is switched off, so after sending you’ll see a confirmation page from our form provider, Formspree.</p>
+            </noscript>
+          </form>
+
+          <!-- Success message: shown by script.js after Formspree confirms your reply -->
+          <div class="rsvp-success" id="rsvp-success" tabindex="-1" hidden
+               data-message-accept="Your RSVP has been sent. We can’t wait to celebrate with you on [WEDDING DATE]!"
+               data-message-decline="Your RSVP has been sent. We’re sorry you can’t make it, and thank you for letting us know — you’ll be with us in spirit.">
+            <svg class="icon rsvp-success__icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg>
+            <h3 class="rsvp-success__title" id="rsvp-success-title">Thank you!</h3>
+            <p class="rsvp-success__message" id="rsvp-success-message">Your RSVP has been sent.</p>
+            <p>If anything changes, just email us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>.</p>
+            <button class="btn btn--secondary" type="button" id="rsvp-another">Send another reply</button>
+          </div>
+
+          <!-- Template for submission errors (copied into the status area by script.js) -->
+          <template id="rsvp-error-template">
+            <div class="alert alert--error">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-alert"></use></svg>
+              <div>
+                <p class="alert__title">Sorry — your RSVP wasn’t sent.</p>
+                <p data-slot="detail"></p>
+                <p>Please try again, or email us at <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a>.</p>
+              </div>
+            </div>
+          </template>
+          <!-- ===== RSVP FORM BLOCK END ===== -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       12. CONTACT AND FOOTER
+       ====================================================================== -->
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="container footer">
+      <p class="footer__monogram" aria-hidden="true">M<span>&amp;</span>E</p>
+      <h2 id="contact-title">Get in Touch</h2>
+      <p class="footer__intro">Questions about the day? We’re always happy to help.</p>
+      <p>
+        <a class="footer__email" href="mailto:[CONTACT EMAIL]">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
+          [CONTACT EMAIL]
+        </a>
+      </p>
+      <p class="footer__details">[WEDDING DATE] · [VENUE NAME], [VENUE TOWN]</p>
+      <p class="footer__closing">We can’t wait to celebrate with you.</p>
+
+      <p class="footer__privacy">
+        <strong>Privacy:</strong> this website doesn’t use cookies, analytics or tracking. RSVP replies are sent to our form provider, Formspree, and used only to plan our wedding — see “How we’ll use your information” in the <a href="#rsvp">RSVP section</a>. The site is hosted by GitHub Pages and uses Google Fonts; these providers may process technical data such as your IP address to deliver the pages.
+      </p>
+
+      <p class="footer__bottom">
+        <span>Matthew &amp; Eylül · [WEDDING YEAR]</span>
+        <a class="back-to-top" href="#home">
+          Back to top
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Small pop-up messages (for example "This link hasn't been added yet") -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

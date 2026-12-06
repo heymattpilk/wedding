@@ -1,0 +1,2318 @@
+/* ==========================================================================
+   MATTHEW & EYLÜL — WEDDING WEBSITE STYLES
+   --------------------------------------------------------------------------
+   Contents
+    1.  Design settings (colours, fonts, spacing) — change the look here
+    2.  Base styles
+    3.  Helpers (containers, hidden text, icons)
+    4.  Buttons and links
+    5.  Header and navigation
+    6.  Hero
+    7.  Sections and headings
+    8.  Photos and image fallbacks
+    9.  Welcome
+    10. Our Story
+    11. Wedding Schedule
+    12. Venue and map
+    13. Cards (travel, accommodation, gifts)
+    14. Dress Code and Gifts layouts
+    15. FAQs
+    16. RSVP and form
+    17. Footer
+    18. Pop-up message and placeholder checker
+    19. Gentle animations (respecting reduced motion)
+    20. High-contrast mode and printing
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN SETTINGS
+   Text colours below were checked for WCAG AA contrast (at least 4.5:1)
+   against the backgrounds they are used on. Gold-500 and sage-500 are for
+   decorative lines only, not text.
+   ========================================================================== */
+:root {
+  /* Warm ivory and linen backgrounds */
+  --color-ivory: #FBF8F2;
+  --color-linen: #F3EEE4;
+  --color-white: #FFFFFF;
+  --color-sand: #E4DBCB;            /* soft dividers and card borders */
+  --color-border: #8F877A;          /* form field borders (3.5:1 on white) */
+
+  /* Text */
+  --color-ink: #2A2E29;             /* 13:1 on ivory */
+  --color-ink-muted: #575D55;       /* 6.4:1 on ivory */
+
+  /* Soft sage green */
+  --color-sage-100: #E9EEE4;
+  --color-sage-200: #CBD5C2;        /* text on dark sage: 7.8:1 */
+  --color-sage-500: #7F9274;        /* decorative only */
+  --color-sage-700: #4D5E46;        /* links and buttons: 6.6:1 on ivory */
+  --color-sage-800: #3E4C39;
+  --color-sage-900: #2F3B2C;        /* dark sections */
+
+  /* Muted gold */
+  --color-gold-200: #EADBB4;        /* links on dark sage: 8.6:1 */
+  --color-gold-300: #E2CD98;        /* text on dark sage: 7.5:1 */
+  --color-gold-500: #B39556;        /* decorative lines only */
+  --color-gold-700: #7A5F28;        /* small gold text: 5.7:1 on ivory */
+
+  /* Messages */
+  --color-error: #9F2F26;
+  --color-error-bg: #FBEDEA;
+  --color-success: #2E6A39;
+  --color-highlight: #FFF6DA;
+
+  /* Keyboard focus outlines */
+  --color-focus: #2F3B2C;
+  --color-focus-on-dark: #EADBB4;
+
+  /* Fonts (with fallbacks if Google Fonts can't load) */
+  --font-serif: "Cormorant Garamond", "Cormorant", Garamond, Baskerville, "Baskerville Old Face", "Hoefler Text", "Times New Roman", serif;
+  --font-sans: "Jost", "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Type sizes that grow smoothly with the screen */
+  --text-sm: 0.9375rem;
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --heading-1: clamp(3.4rem, 2.2rem + 5.4vw, 6.75rem);
+  --heading-2: clamp(2.4rem, 1.9rem + 2.4vw, 3.75rem);
+  --heading-3: clamp(1.5rem, 1.35rem + 0.7vw, 1.875rem);
+
+  /* Spacing */
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --section-space: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --container: 72rem;
+  --container-narrow: 46rem;
+
+  /* Shapes and effects */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgba(47, 59, 44, 0.06), 0 14px 34px -16px rgba(47, 59, 44, 0.22);
+  --header-height: 4.5rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+/* ==========================================================================
+   2. BASE STYLES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Stops the sticky header covering a section (or a focused field) when you jump to it */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-ink);
+  background-color: var(--color-ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-sage-900);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--heading-2);
+}
+
+h3 {
+  font-size: var(--heading-3);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-sage-700);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+
+a:hover {
+  color: var(--color-sage-900);
+  text-decoration-thickness: 2px;
+}
+
+/* Clear, consistent keyboard focus outline everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* The main area receives focus from the skip link; it doesn't need an outline */
+#main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-sage-200);
+  color: var(--color-ink);
+}
+
+
+/* ==========================================================================
+   3. HELPERS
+   ========================================================================== */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-sage-900);
+  color: var(--color-white);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--color-white);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-gold-500);
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Line icons inherit the text colour */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Decorative leaf divider under headings */
+.divider {
+  width: 7.5rem;
+  height: 1.5rem;
+  margin: 1rem auto 0;
+  color: var(--color-gold-500);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ==========================================================================
+   4. BUTTONS AND LINKS
+   All buttons are at least 44px tall for comfortable tapping.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 2.875rem;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+              border-color 0.25s var(--ease), transform 0.25s var(--ease),
+              box-shadow 0.25s var(--ease);
+}
+
+.btn .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.btn--primary {
+  background-color: var(--color-sage-700);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-sage-900);
+  color: var(--color-white);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-sage-700);
+  color: var(--color-sage-800);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-sage-100);
+  color: var(--color-sage-900);
+}
+
+.btn--sm {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.8125rem;
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding: 1rem 2rem;
+  font-size: 0.9375rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled],
+.btn.is-loading {
+  cursor: progress;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Spinner shown while the RSVP is sending */
+.btn.is-loading::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Text link with an external-link icon that follows the last word */
+.text-link {
+  display: inline-block;
+  padding-block: 0.55rem;
+  font-weight: 500;
+}
+
+.text-link .icon {
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.3rem;
+}
+
+/* Links whose address is still a [PLACEHOLDER] (marked by script.js) */
+.is-placeholder-link {
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   5. HEADER AND NAVIGATION
+   Mobile first: a "Menu" button reveals the links. From 75em (1200px) the
+   links sit in a single row and the Menu button is hidden.
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(251, 248, 242, 0.94);
+  border-bottom: 1px solid transparent;
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-sand);
+  box-shadow: 0 10px 30px -24px rgba(47, 59, 44, 0.55);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-sage-900);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--color-sage-700);
+}
+
+.brand__amp {
+  margin: 0 0.08em;
+  font-style: italic;
+  color: var(--color-gold-700);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__list a:not(.btn) {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-nav__list a:not(.btn):hover,
+.site-nav__list a:not(.btn)[aria-current="true"] {
+  color: var(--color-sage-700);
+}
+
+/* Menu button (only shown when JavaScript is available) */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-sage-700);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-sage-900);
+  font: 500 0.8125rem/1 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background-color: var(--color-sage-100);
+}
+
+.nav-toggle .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.nav-toggle__close,
+.nav-toggle[aria-expanded="true"] .nav-toggle__open {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__close {
+  display: inline-block;
+}
+
+.js .nav-toggle {
+  display: inline-flex;
+}
+
+/* Without JavaScript the links simply wrap underneath the header */
+html:not(.js) .site-header {
+  position: relative;
+}
+
+html:not(.js) .site-header__inner {
+  flex-wrap: wrap;
+  padding-block: 0.5rem;
+}
+
+html:not(.js) .site-nav {
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+html:not(.js) .site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+html:not(.js) .site-nav__rsvp-mobile {
+  display: none;
+}
+
+html:not(.js) .site-nav__list a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* With JavaScript: the menu drops down below the header on smaller screens */
+.js .site-nav__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  border-bottom: 1px solid var(--color-sand);
+  background-color: var(--color-ivory);
+  box-shadow: 0 24px 40px -28px rgba(47, 59, 44, 0.5);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+}
+
+.js .site-nav__menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s;
+}
+
+.js .site-nav__list {
+  display: grid;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding-block: 0.5rem 1.5rem;
+}
+
+.js .site-nav__list a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--color-sand);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+/* The header already has an RSVP button on small screens */
+.js .site-nav__item--rsvp {
+  display: none;
+}
+
+@media (max-width: 22.5em) {
+  /* Very narrow phones: hide the word "Menu", keep the icon */
+  .nav-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 75em) {
+  .nav-toggle,
+  .js .nav-toggle,
+  .site-nav__rsvp-mobile,
+  .site-nav__item--mobile-only {
+    display: none;
+  }
+
+  .site-nav__menu,
+  .js .site-nav__menu {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .site-nav__list,
+  .js .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 1.35vw, 1.6rem);
+    width: auto;
+    padding: 0;
+  }
+
+  .site-nav__list a:not(.btn),
+  .js .site-nav__list a:not(.btn) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border: 0;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  /* Gold underline on hover and for the section currently in view */
+  .site-nav__list a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0.45rem;
+    left: 0;
+    height: 1px;
+    background-color: var(--color-gold-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .site-nav__list a:not(.btn):hover::after,
+  .site-nav__list a:not(.btn)[aria-current="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .js .site-nav__item--rsvp {
+    display: list-item;
+    margin-left: 0.4rem;
+  }
+}
+
+
+/* ==========================================================================
+   6. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) clamp(4rem, 2.5rem + 6vw, 6.5rem);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(203, 213, 194, 0.55), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(226, 205, 152, 0.28), transparent 50%),
+    var(--color-ivory);
+}
+
+.hero__inner {
+  display: grid;
+  align-items: center;
+  gap: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.hero__content {
+  text-align: center;
+}
+
+.hero__title {
+  margin: 0.15em 0 0.4em;
+  font-size: var(--heading-1);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__amp {
+  font-style: italic;
+  color: var(--color-gold-700);
+}
+
+.hero__meta {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero__meta .icon {
+  color: var(--color-gold-700);
+}
+
+.hero__date {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
+  font-weight: 500;
+  color: var(--color-sage-900);
+}
+
+.hero__place {
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.hero__note {
+  margin-top: 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.hero__media {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* Thin gold outline offset behind the photo */
+.hero__media::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  border: 1px solid var(--color-gold-500);
+  border-radius: 40% 40% 6% 6%;
+  pointer-events: none;
+}
+
+@media (min-width: 56em) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: min(calc(100vh - var(--header-height) - 9rem), 44rem);
+  }
+
+  .hero__content {
+    text-align: left;
+  }
+
+  .hero__meta {
+    justify-items: start;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   7. SECTIONS AND HEADINGS
+   ========================================================================== */
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.section--linen {
+  background-color: var(--color-linen);
+}
+
+.section--tint {
+  background: linear-gradient(180deg, var(--color-sage-100) 0%, var(--color-ivory) 70%);
+}
+
+/* Dark sage band (used for the schedule) */
+.section--dark {
+  background-color: var(--color-sage-900);
+  color: var(--color-ivory);
+}
+
+.section--dark h2,
+.section--dark h3 {
+  color: var(--color-ivory);
+}
+
+.section--dark .eyebrow {
+  color: var(--color-gold-300);
+}
+
+.section--dark .section-intro {
+  color: var(--color-sage-200);
+}
+
+.section--dark a {
+  color: var(--color-gold-200);
+}
+
+.section--dark a:hover {
+  color: var(--color-white);
+}
+
+.section--dark :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.section-header {
+  max-width: var(--container-narrow);
+  margin: 0 auto clamp(2.5rem, 2rem + 2vw, 4rem);
+  text-align: center;
+}
+
+.section-header--start {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.section-header--start .divider {
+  margin-left: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-gold-700);
+}
+
+.section-intro {
+  margin-top: 1.25rem;
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+}
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   8. PHOTOS AND IMAGE FALLBACKS
+   Every photo sits inside a .frame. If a photo is missing, script.js adds
+   .is-missing and a soft sage pattern with "Photo coming soon" shows instead.
+   ========================================================================== */
+.frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.5), transparent 60%),
+    linear-gradient(160deg, var(--color-sage-100), var(--color-sage-200));
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.frame.is-missing img {
+  opacity: 0;
+}
+
+.frame.is-missing::after {
+  content: "Photo coming soon";
+  content: "Photo coming soon" / "";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 16px);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-sage-800);
+}
+
+/* Arch: rounded top, softly rounded bottom (for portrait photos) */
+.frame--arch {
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 8% 8% / 40% 40% 6.4% 6.4%;
+}
+
+/* Softer arch for the hero photo (square crop keeps both faces in view) */
+.frame--hero {
+  aspect-ratio: 1 / 1;
+  border-radius: 40% 40% 6% 6%;
+  box-shadow: var(--shadow-soft);
+}
+
+.frame--hero img {
+  object-position: 22% 50%;
+}
+
+.frame--landscape {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo figcaption {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-sage-800);
+}
+
+
+/* ==========================================================================
+   9. WELCOME
+   ========================================================================== */
+.welcome {
+  display: grid;
+  align-items: center;
+  gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.welcome__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.welcome__photos .photo:nth-child(2) {
+  margin-top: clamp(2rem, 1rem + 4vw, 4.5rem);
+}
+
+.signature {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.signature span {
+  display: block;
+  font-size: 2rem;
+  font-style: normal;
+  color: var(--color-sage-900);
+}
+
+@media (min-width: 56em) {
+  .welcome {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+
+/* ==========================================================================
+   10. OUR STORY
+   ========================================================================== */
+.story-grid {
+  display: grid;
+  gap: clamp(3rem, 2rem + 3vw, 4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-card {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.story-card .frame {
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.story-card__step {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-700);
+}
+
+@media (min-width: 40em) and (max-width: 55.99em) {
+  /* Tablets: photo beside the text */
+  .story-card {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .story-card .frame {
+    max-width: none;
+  }
+}
+
+@media (min-width: 56em) {
+  .story-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 0.5rem + 2vw, 3rem);
+  }
+}
+
+
+/* ==========================================================================
+   11. WEDDING SCHEDULE (timeline)
+   ========================================================================== */
+.timeline {
+  position: relative;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* The vertical gold line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  width: 1px;
+  background-color: rgba(226, 205, 152, 0.45);
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 2.25rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-gold-500);
+  border-radius: 50%;
+  background-color: var(--color-sage-800);
+  color: var(--color-gold-300);
+}
+
+.timeline__icon .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.timeline__time {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-gold-300);
+}
+
+.timeline__body {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.timeline__body h3 {
+  margin: 0.1rem 0 0.35rem;
+}
+
+.timeline__body p {
+  color: var(--color-sage-200);
+}
+
+@media (min-width: 48em) {
+  .timeline::before {
+    left: 50%;
+  }
+
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr);
+    column-gap: 2rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .timeline__time {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    font-size: 1.875rem;
+    text-align: right;
+  }
+
+  .timeline__icon {
+    grid-column: 2;
+    grid-row: 1;
+    width: 3.5rem;
+    height: 3.5rem;
+    transform: translateX(-0.5px);
+  }
+
+  .timeline__body {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .timeline::before {
+    top: 1.75rem;
+    bottom: 1.75rem;
+  }
+}
+
+
+/* ==========================================================================
+   12. VENUE AND MAP
+   ========================================================================== */
+.venue {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.venue__photo {
+  box-shadow: var(--shadow-soft);
+}
+
+.venue__name {
+  font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem);
+}
+
+.venue__address {
+  margin-bottom: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-gold-500);
+  line-height: 1.65;
+}
+
+@media (min-width: 56em) {
+  .venue {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.map-placeholder {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  min-height: 16rem;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  padding: 2.5rem 1.5rem;
+  border: 2px dashed var(--color-gold-500);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-sage-100);
+  background-image:
+    linear-gradient(rgba(77, 94, 70, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 94, 70, 0.09) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  text-align: center;
+}
+
+.map-placeholder__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-sage-700);
+}
+
+.map-placeholder__label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-700);
+}
+
+.map-placeholder__text {
+  max-width: 32rem;
+  color: var(--color-ink-muted);
+}
+
+/* Use this wrapper when you paste in a real embedded map */
+.map-embed {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 50vw, 28rem);
+  border: 0;
+}
+
+
+/* ==========================================================================
+   13. CARDS (travel, accommodation, gifts)
+   ========================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64em) {
+  .card-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.card--highlight {
+  border-color: var(--color-gold-500);
+  background-color: var(--color-highlight);
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background-color: var(--color-sage-100);
+  color: var(--color-sage-800);
+}
+
+.card--highlight .card__icon {
+  background-color: var(--color-white);
+  color: var(--color-gold-700);
+}
+
+.card__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Accommodation cards keep their button at the bottom */
+.stay-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.stay-card .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.tag {
+  align-self: flex-start;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sage-100);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sage-800);
+}
+
+.details-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1.75rem;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--color-sand);
+}
+
+.details-list div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.details-list dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-700);
+}
+
+.details-list dd {
+  margin: 0;
+}
+
+/* "Please note" box under the accommodation cards */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 52rem;
+  margin: clamp(2rem, 1.5rem + 2vw, 3rem) auto 0;
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--color-gold-500);
+  border-radius: var(--radius-md);
+  background-color: var(--color-highlight);
+}
+
+.notice .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.15rem;
+  color: var(--color-gold-700);
+}
+
+
+/* ==========================================================================
+   14. DRESS CODE AND GIFTS LAYOUTS
+   ========================================================================== */
+.split {
+  display: grid;
+  align-items: center;
+  gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.split__media {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 56em) {
+  .split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .split--media-first {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.dress-code__label {
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.dress-code__value {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-sage-900);
+}
+
+/* List with small gold diamonds */
+.diamond-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diamond-list li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.diamond-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-gold-500);
+  transform: rotate(45deg);
+}
+
+.gift-options {
+  margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+
+
+/* ==========================================================================
+   15. FAQs (native <details> accordions)
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.faq {
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.faq[open] {
+  border-color: var(--color-sage-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-sage-900);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  color: var(--color-sage-700);
+}
+
+/* Plus / minus icon */
+.faq__icon {
+  position: relative;
+  display: inline-block; /* keeps its shape even where <summary> can't be a flex box */
+  flex: none;
+  margin-left: auto;
+  vertical-align: middle;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-gold-500);
+  border-radius: 50%;
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 1.5px;
+  background-color: var(--color-sage-800);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s var(--ease);
+}
+
+.faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq[open] .faq__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.faq__answer {
+  padding: 0 1.4rem 1.4rem;
+}
+
+
+/* ==========================================================================
+   16. RSVP AND FORM
+   ========================================================================== */
+.rsvp {
+  display: grid;
+  align-items: start;
+  gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+@media (min-width: 64em) {
+  .rsvp {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+/* Privacy notice */
+.privacy-notice {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.privacy-notice:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.privacy-notice__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.privacy-notice__title .icon {
+  color: var(--color-gold-700);
+}
+
+.privacy-notice__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.privacy-notice__list dt {
+  font-weight: 600;
+  color: var(--color-sage-800);
+}
+
+.privacy-notice__list dd {
+  margin: 0;
+}
+
+.form-card {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.form-intro {
+  margin-bottom: 1.75rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Spam trap for bots — hidden from everyone */
+.form-honeypot {
+  display: none !important;
+}
+
+.field {
+  min-width: 0;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.field__hint {
+  margin: 0 0 0.6rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.field-error {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+
+/* A red bar beside fields that need attention (not colour alone: text explains too) */
+.field.has-error {
+  padding-left: 1rem;
+  border-left: 4px solid var(--color-error);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 1rem; /* 16px stops iPhones zooming into fields */
+  line-height: 1.4;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.input:hover {
+  border-color: var(--color-sage-700);
+}
+
+.input:focus {
+  border-color: var(--color-sage-800);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.input[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+}
+
+.textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.select {
+  padding-right: 2.75rem;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+/* Little chevron on the dropdown */
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.15rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--color-sage-800);
+  border-bottom: 2px solid var(--color-sage-800);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Radio buttons and checkbox: large, easy to tap */
+.choices {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 30em) {
+  .choices--inline {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.choice label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem 0.75rem 3.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-white);
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.choice label:hover {
+  border-color: var(--color-sage-700);
+}
+
+/* Custom circle */
+.choice label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--color-sage-800);
+  border-radius: 50%;
+  background-color: var(--color-white);
+  transform: translateY(-50%);
+}
+
+/* Custom dot */
+.choice label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(1rem + 0.3125rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--color-sage-800);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.15s var(--ease);
+}
+
+.choice input:checked + label {
+  border-color: var(--color-sage-700);
+  background-color: var(--color-sage-100);
+  box-shadow: inset 0 0 0 1px var(--color-sage-700);
+}
+
+.choice input:checked + label::after {
+  transform: translateY(-50%) scale(1);
+}
+
+.choice input:focus-visible + label {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.fieldset.has-error .choice label {
+  border-color: var(--color-error);
+}
+
+/* Checkbox version (the box sits beside the first line of text) */
+.choice--checkbox input {
+  top: 0.9rem;
+  transform: none;
+}
+
+.choice--checkbox label {
+  display: block;
+}
+
+.choice--checkbox label::before {
+  top: 0.95rem;
+  border-radius: 0.3rem;
+  transform: none;
+}
+
+.choice--checkbox label::after {
+  top: 1.12rem;
+  left: calc(1rem + 0.5rem);
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--color-white);
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: none;
+  transform: rotate(45deg) scale(0);
+}
+
+.choice--checkbox input:checked + label::before {
+  border-color: var(--color-sage-800);
+  background-color: var(--color-sage-800);
+}
+
+.choice--checkbox input:checked + label::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.choice--checkbox input:checked + label {
+  box-shadow: none;
+}
+
+.field--checkbox.has-error .choice label {
+  border-color: var(--color-error);
+}
+
+/* Error summary at the top of the form */
+.error-summary {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--color-error);
+  border-radius: 0.75rem;
+  background-color: var(--color-error-bg);
+}
+
+.error-summary:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.error-summary__title {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.error-summary__list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.error-summary__list li + li {
+  margin-top: 0.35rem;
+}
+
+.error-summary__list a {
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* Submission error message */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.75rem;
+}
+
+.alert--error {
+  border: 2px solid var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.alert .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  color: var(--color-error);
+}
+
+.alert__title {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.alert p {
+  margin-bottom: 0.4rem;
+}
+
+.alert p:last-child {
+  margin-bottom: 0;
+}
+
+.form-note {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+/* Fields that only apply to guests who are coming */
+.attending-only[hidden],
+.field[hidden] {
+  display: none;
+}
+
+/* Success panel */
+.rsvp-success {
+  padding: clamp(1rem, 0.5rem + 2vw, 2rem) 0;
+  text-align: center;
+}
+
+.rsvp-success:focus {
+  outline: none;
+}
+
+.rsvp-success__icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.25rem;
+  color: var(--color-success);
+  stroke-width: 1.25;
+}
+
+.rsvp-success__title {
+  font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3rem);
+}
+
+.rsvp-success__message {
+  font-size: var(--text-lg);
+}
+
+.rsvp-success .btn {
+  margin-top: 1.5rem;
+}
+
+/* Embedded Microsoft Forms or Google Forms (if you switch to them) */
+.form-embed iframe {
+  display: block;
+  width: 100%;
+  height: 1400px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+}
+
+
+/* ==========================================================================
+   17. FOOTER
+   ========================================================================== */
+.site-footer {
+  padding-block: var(--section-space) 2.5rem;
+  background-color: var(--color-sage-900);
+  color: var(--color-sage-200);
+  text-align: center;
+}
+
+.site-footer h2 {
+  color: var(--color-ivory);
+}
+
+.site-footer a {
+  color: var(--color-gold-200);
+}
+
+.site-footer a:hover {
+  color: var(--color-white);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.footer__monogram {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--color-ivory);
+}
+
+.footer__monogram span {
+  margin: 0 0.08em;
+  font-style: italic;
+  color: var(--color-gold-300);
+}
+
+.footer__intro {
+  font-size: var(--text-lg);
+}
+
+.footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--color-gold-500);
+}
+
+.site-footer .footer__email {
+  color: var(--color-ivory);
+}
+
+.footer__email .icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--color-gold-300);
+}
+
+.footer__details {
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-300);
+}
+
+.footer__closing {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  font-style: italic;
+  color: var(--color-ivory);
+}
+
+.footer__privacy {
+  max-width: 46rem;
+  margin: 2.75rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(226, 205, 152, 0.3);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+  font-size: var(--text-sm);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+}
+
+
+/* ==========================================================================
+   18. POP-UP MESSAGE AND PLACEHOLDER CHECKER
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 200;
+  max-width: min(92vw, 28rem);
+  padding: 0.9rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-sage-900);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-ivory);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Only used when you add ?check to the address (see README) */
+.placeholder-mark {
+  padding: 0 0.15em;
+  border-radius: 3px;
+  outline: 1px dashed #8A6400;
+  background-color: #FFE58A;
+  color: #2A2000;
+}
+
+.placeholder-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 300;
+  max-width: min(92vw, 24rem);
+  padding: 1rem 1.25rem;
+  border: 2px solid #8A6400;
+  border-radius: 0.75rem;
+  background-color: #FFF8DC;
+  box-shadow: var(--shadow-soft);
+  color: #2A2000;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.placeholder-panel p {
+  margin: 0 0 0.4rem;
+}
+
+.placeholder-panel button {
+  min-height: 2.75rem;
+  margin-top: 0.4rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid #2A2000;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: #2A2000;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   19. GENTLE ANIMATIONS
+   Content fades up as it scrolls into view — only for people who haven't
+   asked their device to reduce motion, and only when JavaScript is working.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* A slight stagger for items in a row */
+  .card-grid > .reveal:nth-child(2),
+  .story-grid > .reveal:nth-child(2),
+  .welcome > .reveal:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .card-grid > .reveal:nth-child(3),
+  .story-grid > .reveal:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  .card-grid > .reveal:nth-child(5) {
+    transition-delay: 0.1s;
+  }
+
+  .card-grid > .reveal:nth-child(6) {
+    transition-delay: 0.2s;
+  }
+
+  .frame:hover img {
+    transform: scale(1.03);
+  }
+
+  .hero__content > * {
+    animation: rise 0.9s var(--ease) both;
+  }
+
+  .hero__content > :nth-child(2) { animation-delay: 0.1s; }
+  .hero__content > :nth-child(3) { animation-delay: 0.2s; }
+  .hero__content > :nth-child(4) { animation-delay: 0.3s; }
+  .hero__content > :nth-child(5) { animation-delay: 0.4s; }
+
+  .hero__media {
+    animation: rise 1.1s 0.2s var(--ease) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   20. HIGH-CONTRAST MODE AND PRINTING
+   ========================================================================== */
+@media (forced-colors: active) {
+  /* Show the device's own radio buttons and checkbox in high-contrast mode */
+  .choice input {
+    position: static;
+    width: 1.25rem;
+    height: 1.25rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .choice label {
+    padding-left: 1rem;
+  }
+
+  .choice label::before,
+  .choice label::after {
+    display: none;
+  }
+
+  .btn,
+  .card,
+  .faq,
+  .form-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .site-header,
+  .skip-link,
+  .hero__actions,
+  .btn-group,
+  .map-placeholder,
+  .form-card,
+  .toast,
+  .back-to-top {
+    display: none !important;
+  }
+
+  body,
+  .section,
+  .section--dark,
+  .site-footer {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .section--dark h2,
+  .section--dark h3,
+  .section--dark p,
+  .site-footer h2,
+  .site-footer p,
+  .timeline__time {
+    color: #000000 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .faq__answer {
+    display: block;
+  }
+
+  .section {
+    padding-block: 2rem;
+  }
+}
